@@ -1,0 +1,97 @@
+# World Monitor - Deployment Files Summary
+
+## Installation Scripts
+- install.sh                    - Main automated installation script for Ubuntu
+- setup-ssl.sh                  - SSL/TLS certificate setup script
+
+## Configuration Files
+- .env.template                 - Environment variables template
+- docker-compose.yml            - Docker Compose configuration
+- worldmonitor-backend.service  - Systemd service file for backend
+
+## Dockerfiles
+- worldmonitor-backend/Dockerfile      - Backend container image
+- worldmonitor-frontend/Dockerfile     - Frontend container image
+
+## Nginx Configuration
+- worldmonitor-frontend/nginx.conf     - Nginx reverse proxy configuration
+
+## Documentation
+- INSTALLATION_README.md        - Complete installation guide (START HERE)
+- UBUNTU_DEPLOYMENT.md          - Detailed Ubuntu deployment guide
+- WEBSITE_GUIDE.md              - Website usage and features guide
+- DEPLOYMENT.md                 - General deployment documentation
+- README.md                     - Project overview
+
+## Quick Start
+
+### Option 1: Automated Installation (Recommended)
+```bash
+sudo bash install.sh
+```
+
+### Option 2: Docker Installation
+```bash
+docker-compose up -d
+```
+
+### Option 3: Manual Installation
+See UBUNTU_DEPLOYMENT.md for step-by-step instructions
+
+## File Locations After Installation
+
+/opt/worldmonitor/
+├── backend/                    - Backend API server
+│   ├── src/                   - TypeScript source
+│   ├── dist/                  - Compiled JavaScript
+│   ├── .env                   - Configuration
+│   └── package.json
+├── frontend/                   - React web dashboard
+│   ├── src/                   - React components
+│   ├── dist/                  - Built static files
+│   ├── .env.production        - Configuration
+│   └── package.json
+└── README.md
+
+## Service Management
+
+Start backend:
+  sudo systemctl start worldmonitor-backend.service
+
+Stop backend:
+  sudo systemctl stop worldmonitor-backend.service
+
+Restart backend:
+  sudo systemctl restart worldmonitor-backend.service
+
+View logs:
+  journalctl -u worldmonitor-backend.service -f
+
+## Access Points
+
+Frontend:  http://yourdomain.com
+Backend:   http://localhost:3000
+API:       http://localhost:3000/api
+Health:    http://localhost:3000/health
+
+## Database
+
+Host:      localhost
+Port:      5432
+Database:  worldmonitor
+User:      worldmonitor
+Password:  (set during installation)
+
+## Ollama Server
+
+URL:       http://192.168.8.137:11434
+Model:     gemma:2b
+
+## Support
+
+For issues, check:
+1. Service logs: journalctl -u worldmonitor-backend.service -f
+2. Nginx logs: tail -f /var/log/nginx/worldmonitor_error.log
+3. Documentation files listed above
+
+For detailed help, see INSTALLATION_README.md
