@@ -168,19 +168,22 @@ setup_world_monitor() {
     mkdir -p $INSTALL_DIR
     cd $INSTALL_DIR
     
-    print_info "Cloning World Monitor repositories..."
+    print_info "Cloning World Monitor from GitHub..."
     
-    # Clone backend
-    if [ ! -d "backend" ]; then
-        git clone https://github.com/yourusername/worldmonitor-backend.git backend
+    # Clone the complete repository
+    if [ ! -d ".git" ]; then
+        git clone https://github.com/pctstiaan/worldm.git .
+    else
+        git pull origin main
     fi
     
-    # Clone frontend
-    if [ ! -d "frontend" ]; then
-        git clone https://github.com/yourusername/worldmonitor-frontend.git frontend
+    # Verify all components exist
+    if [ ! -d "backend" ] || [ ! -d "frontend" ]; then
+        print_error "Backend or frontend directory not found"
+        exit 1
     fi
     
-    print_success "Repositories cloned"
+    print_success "World Monitor repository cloned"
 }
 
 setup_backend() {
